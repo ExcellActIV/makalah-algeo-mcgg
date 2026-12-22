@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Magic Chess: Go Go — 3-Star Markov Diagonalization Workbench</title>
+<style>
+  :root {
+    --bg: #0e1523;
+    --surface: #172236;
+    --surface-alt: #1f2d47;
+    --border: #2c3e5e;
+    --text: #eef3fb;
+    --muted: #93a6c6;
+    --t1: #a7b5c9;
+    --t2: #3bd16f;
+    --t3: #38a5ff;
+    --t4: #c46eff;
+    --t5: #f5a623;
+    --gold: #f5c344;
+    --danger: #f05a65;
+    --accent: #c46eff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+    min-height: 100vh;
+    font-variant-numeric: tabular-nums;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 28px;
+    background: #111a2b;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .brand h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    color: var(--text);
+  }
+
+  .brand span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .odds-strip {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 13px;
+    background: var(--surface);
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+
+  .odds-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    display: inline-block;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 332px 1fr;
+    gap: 20px;
+    padding: 20px 28px 28px;
+    max-width: 1460px;
+    margin: 0 auto;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .panel-title small {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .control-group {
+    margin-bottom: 15px;
+  }
+
+  .control-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .control-label strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tier-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .tier-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 4px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .tier-btn:hover { border-color: #5b75a3; }
+  .tier-btn.active { border-width: 2px; background: #263858; }
+  .tier-btn[data-cost="1"].active { border-color: var(--t1); color: var(--t1); }
+  .tier-btn[data-cost="2"].active { border-color: var(--t2); color: var(--t2); }
+  .tier-btn[data-cost="3"].active { border-color: var(--t3); color: var(--t3); }
+  .tier-btn[data-cost="4"].active { border-color: var(--t4); color: var(--t4); }
+  .tier-btn[data-cost="5"].active { border-color: var(--t5); color: var(--t5); }
+
+  .level-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .lvl-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 0;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lvl-btn.active {
+    background: #2b4269;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .presets {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .presets-heading {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .preset-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .preset-btn:hover { border-color: var(--gold); }
+  .preset-tag { color: var(--gold); font-weight: 600; font-size: 11px; }
+
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border-top: 3px solid var(--accent);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .alert-banner {
+    display: none;
+    background: rgba(240, 90, 101, 0.14);
+    border: 1px solid var(--danger);
+    color: #ffd5d8;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .chart-wrap {
+    position: relative;
+    height: 280px;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+  }
+
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: 28px repeat(10, 1fr);
+    gap: 2px;
+    font-size: 10px;
+  }
+
+  .m-hdr {
+    text-align: center;
+    color: var(--muted);
+    padding: 3px 0;
+    font-weight: 600;
+  }
+
+  .m-cell {
+    text-align: center;
+    padding: 5px 1px;
+    border-radius: 3px;
+    color: #eef3fb;
+    font-weight: 500;
+  }
+
+  .eig-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .eig-row {
+    display: grid;
+    grid-template-columns: 44px 1fr 66px;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .eig-bar-track {
+    height: 12px;
+    background: #101929;
+    border-radius: 3px;
+    overflow: hidden;
+    border: 1px solid #243451;
+  }
+
+  .eig-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  .formula-note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 980px) {
+    .layout, .bottom-grid, .kpi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>MCGG Markov 3-Star Calculator</h1>
+    <span>IF2123 Matrix Diagonalization P&#x207F; = V D&#x207F; V&#x207B;&#x00B9;</span>
+  </div>
+  <div class="odds-strip" id="oddsStrip"></div>
+</header>
+
+<main class="layout">
+  <aside class="panel">
+    <div class="panel-title">Shop &amp; Shared Pool Parameters</div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Commander Level</span><strong id="lblLevel">Lv. 9</strong></div>
+      <div class="level-row" id="levelRow"></div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Hero Cost Tier</span><strong id="lblCost">4-Gold (12 heroes &times; 14 copies)</strong></div>
+      <div class="tier-row" id="tierRow"></div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Currently Owned Copies (i&#x2080;)</span><strong id="lblOwned">5 / 9</strong></div>
+      <input type="range" id="slOwned" min="0" max="8" value="5" />
+    </div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Enemy Contested Copies (c)</span><strong id="lblContested">2 copies</strong></div>
+      <input type="range" id="slContested" min="0" max="14" value="2" />
+    </div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Other Same-Tier Copies Taken (b)</span><strong id="lblOther">25 copies</strong></div>
+      <input type="range" id="slOther" min="0" max="154" value="25" />
+    </div>
+
+    <div class="control-group">
+      <div class="control-label"><span>Refresh Gold Budget (2g / roll)</span><strong id="lblBudget">120 Gold (60 rolls)</strong></div>
+      <input type="range" id="slBudget" min="2" max="200" step="2" value="120" />
+    </div>
+
+    <div class="presets">
+      <div class="presets-heading">Live Match Presets (Captured Hero Library)</div>
+      <button class="preset-btn" data-preset="lv9_4g_live">
+        <span>Lv. 9 &bull; 4-Gold (12/14 left, b=25)</span><span class="preset-tag">141/168</span>
+      </button>
+      <button class="preset-btn" data-preset="lv8_4g_shop">
+        <span>Lv. 8 &bull; 4-Gold (9/14 left, 53g)</span><span class="preset-tag">Contested</span>
+      </button>
+      <button class="preset-btn" data-preset="lv9_4g_dead">
+        <span>Lv. 9 &bull; 4-Gold (6/14 left, c=8)</span><span class="preset-tag">Blocked</span>
+      </button>
+      <button class="preset-btn" data-preset="lv10_5g_open">
+        <span>Lv. 10 &bull; 5-Gold Uncontested (9/9)</span><span class="preset-tag">25% Tier</span>
+      </button>
+    </div>
+  </aside>
+
+  <section class="main-col">
+    <div class="alert-banner" id="alertBanner"></div>
+
+    <div class="kpi-grid">
+      <div class="kpi" id="kpi1">
+        <div class="kpi-label">Expected Shop Refreshes E[R]</div>
+        <div class="kpi-value" id="valExpR">—</div>
+        <div class="kpi-sub" id="subExpR">Std. dev. —</div>
+      </div>
+      <div class="kpi" id="kpi2">
+        <div class="kpi-label">Expected Total Gold E[G]</div>
+        <div class="kpi-value" id="valExpG">—</div>
+        <div class="kpi-sub" id="subExpG">Refresh + Buy cost</div>
+      </div>
+      <div class="kpi" id="kpi3">
+        <div class="kpi-label">3-Star Hit Chance at Budget</div>
+        <div class="kpi-value" id="valHitP">—</div>
+        <div class="kpi-sub" id="subHitP">Exact via V D&#x207F; V&#x207B;&#x00B9;</div>
+      </div>
+      <div class="kpi" id="kpi4">
+        <div class="kpi-label">Remaining Pool / Quantiles</div>
+        <div class="kpi-value" id="valPool">—</div>
+        <div class="kpi-sub" id="subPool">50% / 80% / 90% rolls</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Cumulative 3-Star Probability Curve F(n) = (V D&#x207F; V&#x207B;&#x00B9;)&#x1D62;&#x2080;,&#x2089;</span>
+        <small id="chartSubtitle">Exact spectral evaluation across 0 to 120 shop refreshes</small>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="cdfCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Upper-Triangular Transition Matrix P (10 &times; 10)</span>
+          <small>5 slots without replacement</small>
+        </div>
+        <div class="matrix-grid" id="matrixGrid"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Distinct Real Eigenvalues &lambda;&#x2096; = P&#x2096;,&#x2096;</span>
+          <small>Guarantees diagonalizability</small>
+        </div>
+        <div class="eig-list" id="eigList"></div>
+        <div class="formula-note">
+          <span>det(V) = 1.0000 (unit upper-triangular)</span>
+          <span id="lblMaxErr">||V D V&#x207B;&#x00B9; &minus; P||&#x221E; = 0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const HERO_POOL = {
+  1: [8, 25],
+  2: [11, 21],
+  3: [12, 18],
+  4: [12, 14],
+  5: [9, 9],
+};
+
+const TIER_COLORS = {
+  1: "#a7b5c9",
+  2: "#3bd16f",
+  3: "#38a5ff",
+  4: "#c46eff",
+  5: "#f5a623",
+};
+
+const SHOP_ODDS = {
+  3:  [0.60, 0.30, 0.10, 0.00, 0.00],
+  4:  [0.50, 0.35, 0.15, 0.00, 0.00],
+  5:  [0.34, 0.35, 0.30, 0.01, 0.00],
+  6:  [0.25, 0.30, 0.40, 0.05, 0.00],
+  7:  [0.19, 0.28, 0.42, 0.10, 0.01],
+  8:  [0.16, 0.26, 0.35, 0.18, 0.05],
+  9:  [0.13, 0.22, 0.25, 0.26, 0.14],
+  10: [0.06, 0.12, 0.22, 0.35, 0.25],
+};
+
+const state = {
+  level: 9,
+  cost: 4,
+  owned: 5,
+  contested: 2,
+  otherTaken: 25,
+  budgetGold: 120,
+};
+
+function singleRefreshHitDist(tierProb, remTarget, remOther, slots = 5) {
+  const probs = new Array(slots + 1).fill(0);
+  if (tierProb <= 0 || remTarget <= 0) {
+    probs[0] = 1;
+    return probs;
+  }
+  let dp = Array.from({ length: slots + 1 }, () => new Array(slots + 1).fill(0));
+  dp[0][0] = 1;
+  for (let s = 0; s < slots; s++) {
+    const nxt = Array.from({ length: slots + 1 }, () => new Array(slots + 1).fill(0));
+    for (let k = 0; k <= s; k++) {
+      for (let m = 0; m <= s - k; m++) {
+        const p = dp[k][m];
+        if (p === 0) continue;
+        const rCur = Math.max(0, remTarget - k);
+        const oCur = Math.max(0, remOther - m);
+        const tot = rCur + oCur;
+        if (tot === 0) {
+          nxt[k][m] += p;
+        } else {
+          if (rCur > 0) nxt[k + 1][m] += p * tierProb * (rCur / tot);
+          if (oCur > 0) nxt[k][m + 1] += p * tierProb * (oCur / tot);
+          nxt[k][m] += p * (1 - tierProb);
+        }
+      }
+    }
+    dp = nxt;
+  }
+  let sum = 0;
+  for (let k = 0; k <= slots; k++) {
+    for (let m = 0; m <= slots; m++) probs[k] += dp[k][m];
+    sum += probs[k];
+  }
+  return probs.map(v => v / sum);
+}
+
+function buildTransitionMatrix(level, cost, contested, otherTaken, target = 9) {
+  const [nHeroes, copiesPerHero] = HERO_POOL[cost];
+  const q = SHOP_ODDS[level][cost - 1];
+  const remOther = Math.max(0, (nHeroes - 1) * copiesPerHero - otherTaken);
+  const dim = target + 1;
+  const P = Array.from({ length: dim }, () => new Array(dim).fill(0));
+  for (let i = 0; i < target; i++) {
+    const remTarget = Math.max(0, copiesPerHero - contested - i);
+    const dist = singleRefreshHitDist(q, remTarget, remOther, 5);
+    for (let k = 0; k <= 5; k++) {
+      P[i][Math.min(target, i + k)] += dist[k];
+    }
+  }
+  P[target][target] = 1;
+  return P;
+}
+
+function diagonalizeUpperTriangular(P) {
+  const n = P.length;
+  const lam = P.map((row, i) => row[i]);
+  const V = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))
+  );
+  for (let k = 1; k < n; k++) {
+    for (let m = k - 1; m >= 0; m--) {
+      let rhs = 0;
+      for (let r = m + 1; r <= k; r++) rhs += P[m][r] * V[r][k];
+      V[m][k] = rhs / (lam[k] - P[m][m]);
+    }
+  }
+  const Vinv = Array.from({ length: n }, (_, i) =>
+    Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))
+  );
+  for (let k = 1; k < n; k++) {
+    for (let m = k - 1; m >= 0; m--) {
+      let s = 0;
+      for (let r = m + 1; r <= k; r++) s += V[m][r] * Vinv[r][k];
+      Vinv[m][k] = -s;
+    }
+  }
+  // Reconstruction error ||V D V^-1 - P||_inf
+  let maxErr = 0;
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      let val = 0;
+      for (let k = 0; k < n; k++) val += V[i][k] * lam[k] * Vinv[k][j];
+      maxErr = Math.max(maxErr, Math.abs(val - P[i][j]));
+    }
+  }
+  return { V, lam, Vinv, maxErr };
+}
+
+function solveExpected(P, owned, target = 9) {
+  const A = Array.from({ length: target }, (_, i) =>
+    Array.from({ length: target }, (_, j) => (i === j ? 1 : 0) - P[i][j])
+  );
+  const N = Array.from({ length: target }, () => new Array(target).fill(0));
+  for (let col = 0; col < target; col++) {
+    N[col][col] = 1 / A[col][col];
+    for (let row = col - 1; row >= 0; row--) {
+      let s = 0;
+      for (let r = row + 1; r <= col; r++) s += A[row][r] * N[r][col];
+      N[row][col] = -s / A[row][row];
+    }
+  }
+  const t = N.map(row => row.reduce((a, b) => a + b, 0));
+  const v = new Array(target).fill(0);
+  for (let i = 0; i < target; i++) {
+    let s = 0;
+    for (let j = 0; j < target; j++) {
+      s += (2 * N[i][j] - (i === j ? 1 : 0)) * t[j];
+    }
+    v[i] = Math.max(0, s - t[i] * t[i]);
+  }
+  return { expR: t[owned], stdR: Math.sqrt(v[owned]) };
+}
+
+function drawChart(cdf, maxN, budgetN, q50, q80, q90, color) {
+  const canvas = document.getElementById("cdfCanvas");
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const W = rect.width;
+  const H = rect.height;
+  const pad = { l: 50, r: 22, t: 18, b: 36 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = "#253654";
+  ctx.lineWidth = 1;
+  ctx.fillStyle = "#8ea3c4";
+  ctx.font = "11px Segoe UI, sans-serif";
+
+  // Horizontal grid 0%..100%
+  for (let i = 0; i <= 5; i++) {
+    const p = i * 0.2;
+    const y = pad.t + ph * (1 - p);
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(pad.l + pw, y);
+    ctx.stroke();
+    ctx.textAlign = "right";
+    ctx.fillText(`${Math.round(p * 100)}%`, pad.l - 8, y + 4);
+  }
+
+  // Vertical grid (refreshes & gold)
+  const stepN = maxN <= 60 ? 10 : maxN <= 120 ? 20 : 40;
+  for (let n = 0; n <= maxN; n += stepN) {
+    const x = pad.l + (n / maxN) * pw;
+    ctx.beginPath();
+    ctx.moveTo(x, pad.t);
+    ctx.lineTo(x, pad.t + ph);
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillText(`${n} (${n * 2}g)`, x, H - 10);
+  }
+
+  // Area under CDF
+  ctx.beginPath();
+  ctx.moveTo(pad.l, pad.t + ph);
+  for (let n = 0; n <= maxN; n++) {
+    const x = pad.l + (n / maxN) * pw;
+    const y = pad.t + ph * (1 - cdf[n]);
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(pad.l + pw, pad.t + ph);
+  ctx.closePath();
+  ctx.fillStyle = color + "28";
+  ctx.fill();
+
+  // CDF Curve
+  ctx.beginPath();
+  for (let n = 0; n <= maxN; n++) {
+    const x = pad.l + (n / maxN) * pw;
+    const y = pad.t + ph * (1 - cdf[n]);
+    if (n === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Quantile markers 50%, 80%, 90%
+  const qMarks = [
+    { n: q50, label: "50%", p: 0.5 },
+    { n: q80, label: "80%", p: 0.8 },
+    { n: q90, label: "90%", p: 0.9 },
+  ];
+  qMarks.forEach(qm => {
+    if (qm.n !== null && qm.n <= maxN) {
+      const x = pad.l + (qm.n / maxN) * pw;
+      const y = pad.t + ph * (1 - cdf[qm.n]);
+      ctx.fillStyle = "#eef3fb";
+      ctx.beginPath();
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#b7c8e4";
+      ctx.textAlign = "left";
+      ctx.fillText(`${qm.label} @ ${qm.n} rolls`, Math.min(x + 7, W - 98), Math.max(y - 9, 16));
+    }
+  });
+
+  // Current Gold Budget vertical line
+  if (budgetN <= maxN) {
+    const bx = pad.l + (budgetN / maxN) * pw;
+    const by = pad.t + ph * (1 - cdf[budgetN]);
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = "#f5c344";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(bx, pad.t);
+    ctx.lineTo(bx, pad.t + ph);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = "#f5c344";
+    ctx.beginPath();
+    ctx.arc(bx, by, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = "bold 12px Segoe UI, sans-serif";
+    ctx.textAlign = bx > W - 130 ? "right" : "left";
+    const tx = bx > W - 130 ? bx - 8 : bx + 8;
+    ctx.fillText(`Budget ${budgetN * 2}g: ${(cdf[budgetN] * 100).toFixed(1)}%`, tx, pad.t + 16);
+  }
+}
+
+function renderMatrix(P, color) {
+  const grid = document.getElementById("matrixGrid");
+  grid.innerHTML = "";
+  const corner = document.createElement("div");
+  corner.className = "m-hdr";
+  corner.textContent = "i\\j";
+  grid.appendChild(corner);
+  for (let j = 0; j < 10; j++) {
+    const h = document.createElement("div");
+    h.className = "m-hdr";
+    h.textContent = j;
+    grid.appendChild(h);
+  }
+  for (let i = 0; i < 10; i++) {
+    const rh = document.createElement("div");
+    rh.className = "m-hdr";
+    rh.textContent = i;
+    grid.appendChild(rh);
+    for (let j = 0; j < 10; j++) {
+      const c = document.createElement("div");
+      c.className = "m-cell";
+      const val = P[i][j];
+      const alpha = val === 0 ? 0.05 : Math.min(0.92, 0.14 + Math.pow(val, 0.55) * 0.8);
+      c.style.background = val === 0 ? "#101929" : hexAlpha(color, alpha);
+      c.style.color = val === 0 ? "#425371" : "#f5f8ff";
+      c.textContent = val === 0 ? "0" : (val >= 0.9995 ? "1.00" : val.toFixed(2).replace(/^0/, ""));
+      c.title = `P[${i}, ${j}] = ${val.toFixed(6)}`;
+      grid.appendChild(c);
+    }
+  }
+}
+
+function hexAlpha(hex, alpha) {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
+}
+
+function renderEigenvalues(lam, color) {
+  const el = document.getElementById("eigList");
+  el.innerHTML = "";
+  const minL = Math.min(...lam);
+  lam.forEach((val, idx) => {
+    const row = document.createElement("div");
+    row.className = "eig-row";
+    const pct = Math.max(8, Math.min(100, ((val - Math.max(0, minL - 0.08)) / (1 - Math.max(0, minL - 0.08))) * 100));
+    row.innerHTML = `
+      <span style="color:#93a6c6">&lambda;<sub>${idx}</sub></span>
+      <div class="eig-bar-track"><div class="eig-bar-fill" style="width:${pct.toFixed(1)}%;background:${idx === 9 ? "#f5c344" : color}"></div></div>
+      <span style="text-align:right;font-weight:600">${val.toFixed(5)}</span>
+    `;
+    el.appendChild(row);
+  });
+}
+
+function updateUI() {
+  const [nHeroes, copiesPerHero] = HERO_POOL[state.cost];
+  const color = TIER_COLORS[state.cost];
+  document.documentElement.style.setProperty("--accent", color);
+
+  // Update odds header strip
+  const odds = SHOP_ODDS[state.level];
+  document.getElementById("oddsStrip").innerHTML =
+    `<strong style="color:#f5c344">Lv.${state.level}</strong>` +
+    odds.map((p, idx) =>
+      `<span class="odds-pill" style="color:${TIER_COLORS[idx + 1]}"><span class="dot" style="background:${TIER_COLORS[idx + 1]}"></span>${Math.round(p * 100)}%</span>`
+    ).join("");
+
+  // Clamp slider bounds
+  const slCont = document.getElementById("slContested");
+  slCont.max = copiesPerHero;
+  if (state.contested > copiesPerHero) state.contested = copiesPerHero;
+  slCont.value = state.contested;
+
+  const maxOther = (nHeroes - 1) * copiesPerHero;
+  const slOther = document.getElementById("slOther");
+  slOther.max = maxOther;
+  if (state.otherTaken > maxOther) state.otherTaken = maxOther;
+  slOther.value = state.otherTaken;
+
+  document.getElementById("lblLevel").textContent = `Lv. ${state.level}`;
+  document.getElementById("lblCost").textContent = `${state.cost}-Gold (${nHeroes} heroes × ${copiesPerHero} copies)`;
+  document.getElementById("lblOwned").textContent = `${state.owned} / 9`;
+  document.getElementById("lblContested").textContent = `${state.contested} copies (${copiesPerHero - state.contested}/${copiesPerHero} left)`;
+  document.getElementById("lblOther").textContent = `${state.otherTaken} / ${maxOther} taken`;
+  const budgetN = Math.floor(state.budgetGold / 2);
+  document.getElementById("lblBudget").textContent = `${state.budgetGold} Gold (${budgetN} rolls)`;
+
+  document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", +b.dataset.lvl === state.level));
+  document.querySelectorAll(".tier-btn").forEach(b => b.classList.toggle("active", +b.dataset.cost === state.cost));
+
+  const P = buildTransitionMatrix(state.level, state.cost, state.contested, state.otherTaken, 9);
+  renderMatrix(P, color);
+
+  const q = SHOP_ODDS[state.level][state.cost - 1];
+  const reachable = q > 0 && (copiesPerHero - state.contested) >= 9;
+  const banner = document.getElementById("alertBanner");
+
+  if (!reachable) {
+    banner.style.display = "block";
+    banner.textContent = q === 0
+      ? `3-Star Unreachable: ${state.cost}-Gold heroes have 0% shop probability at Commander Level ${state.level}.`
+      : `3-Star Pool Blocked: Only ${copiesPerHero - state.contested}/${copiesPerHero} copies remain in the shared pool (9 required). Even infinite refreshes yield 0% probability without opponent elimination or Mirror Device.`;
+    document.getElementById("valExpR").textContent = "∞";
+    document.getElementById("subExpR").textContent = "Absorbing state unreachable";
+    document.getElementById("valExpG").textContent = "∞";
+    document.getElementById("subExpG").textContent = "Pool depleted";
+    document.getElementById("valHitP").textContent = "0.0%";
+    document.getElementById("subHitP").textContent = `At ${state.budgetGold} Gold (${budgetN} rolls)`;
+    document.getElementById("valPool").textContent = `${copiesPerHero - state.contested} / ${copiesPerHero}`;
+    document.getElementById("subPool").textContent = "50% / 80% / 90%: N/A";
+    renderEigenvalues(P.map((r, i) => r[i]), color);
+    document.getElementById("lblMaxErr").textContent = "Repeated eigenvalue λ = 1 (defective)";
+    drawChart(new Array(101).fill(0), 100, budgetN, null, null, null, color);
+    return;
+  }
+
+  banner.style.display = "none";
+  const { V, lam, Vinv, maxErr } = diagonalizeUpperTriangular(P);
+  const { expR, stdR } = solveExpected(P, state.owned, 9);
+  const buyGold = state.cost * (9 - state.owned);
+  const expGold = 2 * expR + buyGold;
+
+  const coeffs = lam.map((_, k) => V[state.owned][k] * Vinv[k][9]);
+  const evalCdf = n => {
+    let s = 0;
+    for (let k = 0; k < 10; k++) s += coeffs[k] * Math.pow(lam[k], n);
+    return Math.max(0, Math.min(1, s));
+  };
+
+  const findQ = targetP => {
+    let n = 0;
+    while (n < 4000 && evalCdf(n) < targetP) n++;
+    return n;
+  };
+  const q50 = findQ(0.50);
+  const q80 = findQ(0.80);
+  const q90 = findQ(0.90);
+  const maxN = Math.max(60, Math.min(260, Math.ceil((Math.max(q90, budgetN) + 10) / 20) * 20));
+  const cdf = [];
+  for (let n = 0; n <= maxN; n++) cdf.push(evalCdf(n));
+  const hitBudget = evalCdf(budgetN);
+
+  document.getElementById("valExpR").textContent = `${expR.toFixed(1)} rolls`;
+  document.getElementById("subExpR").textContent = `Std. dev. ±${stdR.toFixed(1)} rolls`;
+  document.getElementById("valExpG").textContent = `${expGold.toFixed(1)} Gold`;
+  document.getElementById("subExpG").textContent = `${(2 * expR).toFixed(1)}g roll + ${buyGold}g buy`;
+  document.getElementById("valHitP").textContent = `${(hitBudget * 100).toFixed(1)}%`;
+  document.getElementById("subHitP").textContent = `Within ${state.budgetGold} Gold (${budgetN} rolls)`;
+  document.getElementById("valPool").textContent = `${copiesPerHero - state.contested - state.owned} / ${copiesPerHero}`;
+  document.getElementById("subPool").textContent = `50%: ${q50} · 80%: ${q80} · 90%: ${q90} rolls`;
+  document.getElementById("chartSubtitle").textContent = `Exact spectral evaluation across 0 to ${maxN} shop refreshes`;
+  document.getElementById("lblMaxErr").textContent = `||V D V⁻¹ − P||∞ = ${maxErr.toExponential(2)}`;
+
+  renderEigenvalues(lam, color);
+  drawChart(cdf, maxN, budgetN, q50, q80, q90, color);
+}
+
+// Initialize controls
+const levelRow = document.getElementById("levelRow");
+for (let l = 3; l <= 10; l++) {
+  const b = document.createElement("button");
+  b.className = "lvl-btn";
+  b.dataset.lvl = l;
+  b.textContent = `Lv.${l}`;
+  b.onclick = () => { state.level = l; updateUI(); };
+  levelRow.appendChild(b);
+}
+
+const tierRow = document.getElementById("tierRow");
+for (let c = 1; c <= 5; c++) {
+  const b = document.createElement("button");
+  b.className = "tier-btn";
+  b.dataset.cost = c;
+  b.textContent = `${c}-Gold`;
+  b.onclick = () => { state.cost = c; updateUI(); };
+  tierRow.appendChild(b);
+}
+
+document.getElementById("slOwned").oninput = e => { state.owned = +e.target.value; updateUI(); };
+document.getElementById("slContested").oninput = e => { state.contested = +e.target.value; updateUI(); };
+document.getElementById("slOther").oninput = e => { state.otherTaken = +e.target.value; updateUI(); };
+document.getElementById("slBudget").oninput = e => { state.budgetGold = +e.target.value; updateUI(); };
+
+const PRESETS = {
+  lv9_4g_live: { level: 9, cost: 4, owned: 0, contested: 2, otherTaken: 25, budgetGold: 80 },
+  lv8_4g_shop: { level: 8, cost: 4, owned: 0, contested: 5, otherTaken: 22, budgetGold: 52 },
+  lv9_4g_dead: { level: 9, cost: 4, owned: 0, contested: 8, otherTaken: 19, budgetGold: 80 },
+  lv10_5g_open: { level: 10, cost: 5, owned: 0, contested: 0, otherTaken: 8, budgetGold: 100 },
+};
+
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.onclick = () => {
+    Object.assign(state, PRESETS[btn.dataset.preset]);
+    document.getElementById("slOwned").value = state.owned;
+    document.getElementById("slBudget").value = state.budgetGold;
+    updateUI();
+  };
+});
+
+window.addEventListener("resize", updateUI);
+updateUI();
+</script>
+</body>
+</html>

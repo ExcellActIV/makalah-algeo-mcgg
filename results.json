@@ -1,0 +1,866 @@
+{
+  "exp1_grid": {
+    "1": {
+      "3": {
+        "tier_prob": 0.6,
+        "reachable": true,
+        "expected_refreshes": 28.6308,
+        "std_refreshes": 9.1672,
+        "expected_gold": 66.2616,
+        "median_refreshes": 28,
+        "p80_refreshes": 36,
+        "p90_refreshes": 41,
+        "cond_V": 10748567900309.215
+      },
+      "4": {
+        "tier_prob": 0.5,
+        "reachable": true,
+        "expected_refreshes": 34.3086,
+        "std_refreshes": 11.0722,
+        "expected_gold": 77.6173,
+        "median_refreshes": 33,
+        "p80_refreshes": 43,
+        "p90_refreshes": 49,
+        "cond_V": 10707063170680.6
+      },
+      "5": {
+        "tier_prob": 0.34,
+        "reachable": true,
+        "expected_refreshes": 50.34,
+        "std_refreshes": 16.4504,
+        "expected_gold": 109.68,
+        "median_refreshes": 48,
+        "p80_refreshes": 63,
+        "p90_refreshes": 72,
+        "cond_V": 10643184293148.742
+      },
+      "6": {
+        "tier_prob": 0.25,
+        "reachable": true,
+        "expected_refreshes": 68.3751,
+        "std_refreshes": 22.5002,
+        "expected_gold": 145.7503,
+        "median_refreshes": 66,
+        "p80_refreshes": 86,
+        "p90_refreshes": 98,
+        "cond_V": 10608545609135.652
+      },
+      "7": {
+        "tier_prob": 0.19,
+        "reachable": true,
+        "expected_refreshes": 89.8906,
+        "std_refreshes": 29.7171,
+        "expected_gold": 188.7813,
+        "median_refreshes": 87,
+        "p80_refreshes": 113,
+        "p90_refreshes": 129,
+        "cond_V": 10585945457449.443
+      },
+      "8": {
+        "tier_prob": 0.16,
+        "reachable": true,
+        "expected_refreshes": 106.6996,
+        "std_refreshes": 35.3553,
+        "expected_gold": 222.3992,
+        "median_refreshes": 103,
+        "p80_refreshes": 135,
+        "p90_refreshes": 154,
+        "cond_V": 10574789066776.795
+      },
+      "9": {
+        "tier_prob": 0.13,
+        "reachable": true,
+        "expected_refreshes": 131.2665,
+        "std_refreshes": 43.5956,
+        "expected_gold": 271.533,
+        "median_refreshes": 126,
+        "p80_refreshes": 166,
+        "p90_refreshes": 189,
+        "cond_V": 10563726648097.898
+      },
+      "10": {
+        "tier_prob": 0.06,
+        "reachable": true,
+        "expected_refreshes": 284.1271,
+        "std_refreshes": 94.8677,
+        "expected_gold": 577.2541,
+        "median_refreshes": 273,
+        "p80_refreshes": 359,
+        "p90_refreshes": 410,
+        "cond_V": 10538272859504.998
+      }
+    },
+    "2": {
+      "3": {
+        "tier_prob": 0.3,
+        "reachable": true,
+        "expected_refreshes": 82.0984,
+        "std_refreshes": 27.2177,
+        "expected_gold": 182.1967,
+        "median_refreshes": 79,
+        "p80_refreshes": 104,
+        "p90_refreshes": 118,
+        "cond_V": 243127874625.4003
+      },
+      "4": {
+        "tier_prob": 0.35,
+        "reachable": true,
+        "expected_refreshes": 70.3982,
+        "std_refreshes": 23.2768,
+        "expected_gold": 158.7964,
+        "median_refreshes": 68,
+        "p80_refreshes": 89,
+        "p90_refreshes": 101,
+        "cond_V": 243383302560.8813
+      },
+      "5": {
+        "tier_prob": 0.35,
+        "reachable": true,
+        "expected_refreshes": 70.3982,
+        "std_refreshes": 23.2768,
+        "expected_gold": 158.7964,
+        "median_refreshes": 68,
+        "p80_refreshes": 89,
+        "p90_refreshes": 101,
+        "cond_V": 243383302560.8813
+      },
+      "6": {
+        "tier_prob": 0.3,
+        "reachable": true,
+        "expected_refreshes": 82.0984,
+        "std_refreshes": 27.2177,
+        "expected_gold": 182.1967,
+        "median_refreshes": 79,
+        "p80_refreshes": 104,
+        "p90_refreshes": 118,
+        "cond_V": 243127874625.4003
+      },
+      "7": {
+        "tier_prob": 0.28,
+        "reachable": true,
+        "expected_refreshes": 87.9484,
+        "std_refreshes": 29.1881,
+        "expected_gold": 193.8969,
+        "median_refreshes": 85,
+        "p80_refreshes": 111,
+        "p90_refreshes": 127,
+        "cond_V": 243026427190.63123
+      },
+      "8": {
+        "tier_prob": 0.26,
+        "reachable": true,
+        "expected_refreshes": 94.6985,
+        "std_refreshes": 31.4617,
+        "expected_gold": 207.3971,
+        "median_refreshes": 91,
+        "p80_refreshes": 120,
+        "p90_refreshes": 137,
+        "cond_V": 242925389938.66156
+      },
+      "9": {
+        "tier_prob": 0.22,
+        "reachable": true,
+        "expected_refreshes": 111.8806,
+        "std_refreshes": 37.2489,
+        "expected_gold": 241.7611,
+        "median_refreshes": 108,
+        "p80_refreshes": 141,
+        "p90_refreshes": 161,
+        "cond_V": 242724533291.10425
+      },
+      "10": {
+        "tier_prob": 0.12,
+        "reachable": true,
+        "expected_refreshes": 204.9497,
+        "std_refreshes": 68.5954,
+        "expected_gold": 427.8995,
+        "median_refreshes": 197,
+        "p80_refreshes": 259,
+        "p90_refreshes": 296,
+        "cond_V": 242229373410.21136
+      }
+    },
+    "3": {
+      "3": {
+        "tier_prob": 0.1,
+        "reachable": true,
+        "expected_refreshes": 281.9405,
+        "std_refreshes": 95.0571,
+        "expected_gold": 590.8811,
+        "median_refreshes": 271,
+        "p80_refreshes": 357,
+        "p90_refreshes": 408,
+        "cond_V": 11735681739.67903
+      },
+      "4": {
+        "tier_prob": 0.15,
+        "reachable": true,
+        "expected_refreshes": 188.01,
+        "std_refreshes": 63.2441,
+        "expected_gold": 403.02,
+        "median_refreshes": 181,
+        "p80_refreshes": 238,
+        "p90_refreshes": 272,
+        "cond_V": 11746533968.974728
+      },
+      "5": {
+        "tier_prob": 0.3,
+        "reachable": true,
+        "expected_refreshes": 94.0793,
+        "std_refreshes": 31.4305,
+        "expected_gold": 215.1586,
+        "median_refreshes": 90,
+        "p80_refreshes": 119,
+        "p90_refreshes": 136,
+        "cond_V": 11779694564.305576
+      },
+      "6": {
+        "tier_prob": 0.4,
+        "reachable": true,
+        "expected_refreshes": 70.5965,
+        "std_refreshes": 23.4767,
+        "expected_gold": 168.193,
+        "median_refreshes": 68,
+        "p80_refreshes": 89,
+        "p90_refreshes": 102,
+        "cond_V": 11802320864.46411
+      },
+      "7": {
+        "tier_prob": 0.42,
+        "reachable": true,
+        "expected_refreshes": 67.2418,
+        "std_refreshes": 22.3405,
+        "expected_gold": 161.4836,
+        "median_refreshes": 65,
+        "p80_refreshes": 85,
+        "p90_refreshes": 97,
+        "cond_V": 11806897400.961672
+      },
+      "8": {
+        "tier_prob": 0.35,
+        "reachable": true,
+        "expected_refreshes": 80.6606,
+        "std_refreshes": 26.8855,
+        "expected_gold": 188.3211,
+        "median_refreshes": 78,
+        "p80_refreshes": 102,
+        "p90_refreshes": 116,
+        "cond_V": 11790954695.87433
+      },
+      "9": {
+        "tier_prob": 0.25,
+        "reachable": true,
+        "expected_refreshes": 112.8655,
+        "std_refreshes": 37.7933,
+        "expected_gold": 252.7309,
+        "median_refreshes": 109,
+        "p80_refreshes": 143,
+        "p90_refreshes": 163,
+        "cond_V": 11768538806.869684
+      },
+      "10": {
+        "tier_prob": 0.22,
+        "reachable": true,
+        "expected_refreshes": 128.236,
+        "std_refreshes": 42.9992,
+        "expected_gold": 283.4719,
+        "median_refreshes": 123,
+        "p80_refreshes": 162,
+        "p90_refreshes": 185,
+        "cond_V": 11761894774.312344
+      }
+    },
+    "4": {
+      "3": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "4": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "5": {
+        "tier_prob": 0.01,
+        "reachable": true,
+        "expected_refreshes": 3162.1777,
+        "std_refreshes": 1090.0006,
+        "expected_gold": 6360.3554,
+        "median_refreshes": 3032,
+        "p80_refreshes": 4016,
+        "p90_refreshes": 4612,
+        "cond_V": 105265814.55270208
+      },
+      "6": {
+        "tier_prob": 0.05,
+        "reachable": true,
+        "expected_refreshes": 632.4614,
+        "std_refreshes": 217.6656,
+        "expected_gold": 1300.9227,
+        "median_refreshes": 606,
+        "p80_refreshes": 803,
+        "p90_refreshes": 922,
+        "cond_V": 105349354.60919179
+      },
+      "7": {
+        "tier_prob": 0.1,
+        "reachable": true,
+        "expected_refreshes": 316.2467,
+        "std_refreshes": 108.6234,
+        "expected_gold": 668.4934,
+        "median_refreshes": 303,
+        "p80_refreshes": 401,
+        "p90_refreshes": 461,
+        "cond_V": 105454655.32829042
+      },
+      "8": {
+        "tier_prob": 0.18,
+        "reachable": true,
+        "expected_refreshes": 175.7068,
+        "std_refreshes": 60.1598,
+        "expected_gold": 387.4135,
+        "median_refreshes": 169,
+        "p80_refreshes": 223,
+        "p90_refreshes": 256,
+        "cond_V": 105625197.24311762
+      },
+      "9": {
+        "tier_prob": 0.26,
+        "reachable": true,
+        "expected_refreshes": 121.6528,
+        "std_refreshes": 41.5196,
+        "expected_gold": 279.3056,
+        "median_refreshes": 117,
+        "p80_refreshes": 154,
+        "p90_refreshes": 177,
+        "cond_V": 105798333.48337708
+      },
+      "10": {
+        "tier_prob": 0.35,
+        "reachable": true,
+        "expected_refreshes": 90.3787,
+        "std_refreshes": 30.7346,
+        "expected_gold": 216.7573,
+        "median_refreshes": 87,
+        "p80_refreshes": 114,
+        "p90_refreshes": 131,
+        "cond_V": 105996298.2639202
+      }
+    },
+    "5": {
+      "3": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "4": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "5": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "6": {
+        "tier_prob": 0.0,
+        "reachable": false,
+        "expected_refreshes": null,
+        "std_refreshes": null,
+        "expected_gold": null,
+        "median_refreshes": null,
+        "p80_refreshes": null,
+        "p90_refreshes": null,
+        "cond_V": null
+      },
+      "7": {
+        "tier_prob": 0.01,
+        "reachable": true,
+        "expected_refreshes": 4253.0148,
+        "std_refreshes": 1832.1469,
+        "expected_gold": 8551.0296,
+        "median_refreshes": 3925,
+        "p80_refreshes": 5560,
+        "p90_refreshes": 6653,
+        "cond_V": 129734.36074464294
+      },
+      "8": {
+        "tier_prob": 0.05,
+        "reachable": true,
+        "expected_refreshes": 850.0432,
+        "std_refreshes": 365.8507,
+        "expected_gold": 1745.0864,
+        "median_refreshes": 784,
+        "p80_refreshes": 1111,
+        "p90_refreshes": 1329,
+        "cond_V": 129919.37520515137
+      },
+      "9": {
+        "tier_prob": 0.14,
+        "reachable": true,
+        "expected_refreshes": 303.1366,
+        "std_refreshes": 130.195,
+        "expected_gold": 651.2733,
+        "median_refreshes": 280,
+        "p80_refreshes": 396,
+        "p90_refreshes": 474,
+        "cond_V": 130343.24195806938
+      },
+      "10": {
+        "tier_prob": 0.25,
+        "reachable": true,
+        "expected_refreshes": 169.448,
+        "std_refreshes": 72.5893,
+        "expected_gold": 383.8959,
+        "median_refreshes": 156,
+        "p80_refreshes": 221,
+        "p90_refreshes": 265,
+        "cond_V": 130876.12587517452
+      }
+    }
+  },
+  "exp2_live_cases": [
+    {
+      "name": "3-Gold Uncontested (18/18, Lv. 7 fresh)",
+      "level": 7,
+      "cost": 3,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 0,
+      "reachable": true,
+      "expected_refreshes": 67.24,
+      "std_refreshes": 22.34,
+      "expected_gold": 161.48,
+      "median_refreshes": 65,
+      "p80_refreshes": 85,
+      "p90_refreshes": 97
+    },
+    {
+      "name": "3-Gold Uncontested (18/18, Lv. 9 live b=51)",
+      "level": 9,
+      "cost": 3,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 51,
+      "reachable": true,
+      "expected_refreshes": 85.69,
+      "std_refreshes": 28.57,
+      "expected_gold": 198.38,
+      "median_refreshes": 82,
+      "p80_refreshes": 108,
+      "p90_refreshes": 124
+    },
+    {
+      "name": "3-Gold Mildly Contested (14/18, Lv. 9 b=47)",
+      "level": 9,
+      "cost": 3,
+      "owned": 0,
+      "contested": 4,
+      "other_taken": 47,
+      "reachable": true,
+      "expected_refreshes": 124.19,
+      "std_refreshes": 42.39,
+      "expected_gold": 275.39,
+      "median_refreshes": 119,
+      "p80_refreshes": 157,
+      "p90_refreshes": 181
+    },
+    {
+      "name": "3-Gold Heavily Contested (6/18, Lv. 9 b=39)",
+      "level": 9,
+      "cost": 3,
+      "owned": 0,
+      "contested": 12,
+      "other_taken": 39,
+      "reachable": false,
+      "expected_refreshes": null,
+      "std_refreshes": null,
+      "expected_gold": null,
+      "median_refreshes": null,
+      "p80_refreshes": null,
+      "p90_refreshes": null
+    },
+    {
+      "name": "4-Gold Fresh Uncontested (14/14, Lv. 9 b=0)",
+      "level": 9,
+      "cost": 4,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 0,
+      "reachable": true,
+      "expected_refreshes": 121.65,
+      "std_refreshes": 41.52,
+      "expected_gold": 279.31,
+      "median_refreshes": 117,
+      "p80_refreshes": 154,
+      "p90_refreshes": 177
+    },
+    {
+      "name": "4-Gold Live Uncontested (14/14, Lv. 9 b=27)",
+      "level": 9,
+      "cost": 4,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 27,
+      "reachable": true,
+      "expected_refreshes": 101.55,
+      "std_refreshes": 34.56,
+      "expected_gold": 239.09,
+      "median_refreshes": 97,
+      "p80_refreshes": 129,
+      "p90_refreshes": 148
+    },
+    {
+      "name": "4-Gold Live Contested (12/14, Lv. 9 b=25)",
+      "level": 9,
+      "cost": 4,
+      "owned": 0,
+      "contested": 2,
+      "other_taken": 25,
+      "reachable": true,
+      "expected_refreshes": 132.85,
+      "std_refreshes": 46.52,
+      "expected_gold": 301.7,
+      "median_refreshes": 127,
+      "p80_refreshes": 169,
+      "p90_refreshes": 195
+    },
+    {
+      "name": "4-Gold Live Shop (9/14, Lv. 8 b=22)",
+      "level": 8,
+      "cost": 4,
+      "owned": 0,
+      "contested": 5,
+      "other_taken": 22,
+      "reachable": true,
+      "expected_refreshes": 424.2,
+      "std_refreshes": 183.82,
+      "expected_gold": 884.4,
+      "median_refreshes": 391,
+      "p80_refreshes": 555,
+      "p90_refreshes": 665
+    },
+    {
+      "name": "4-Gold Live Blocked (6/14, Lv. 9 b=19)",
+      "level": 9,
+      "cost": 4,
+      "owned": 0,
+      "contested": 8,
+      "other_taken": 19,
+      "reachable": false,
+      "expected_refreshes": null,
+      "std_refreshes": null,
+      "expected_gold": null,
+      "median_refreshes": null,
+      "p80_refreshes": null,
+      "p90_refreshes": null
+    },
+    {
+      "name": "4-Gold Roll-Down Owned 5 (12/14, Lv. 9 b=25)",
+      "level": 9,
+      "cost": 4,
+      "owned": 5,
+      "contested": 2,
+      "other_taken": 25,
+      "reachable": true,
+      "expected_refreshes": 78.55,
+      "std_refreshes": 39.68,
+      "expected_gold": 173.1,
+      "median_refreshes": 72,
+      "p80_refreshes": 108,
+      "p90_refreshes": 132
+    },
+    {
+      "name": "5-Gold Live Uncontested (9/9, Lv. 9 b=8)",
+      "level": 9,
+      "cost": 5,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 8,
+      "reachable": true,
+      "expected_refreshes": 270.81,
+      "std_refreshes": 116.02,
+      "expected_gold": 586.62,
+      "median_refreshes": 250,
+      "p80_refreshes": 354,
+      "p90_refreshes": 423
+    },
+    {
+      "name": "5-Gold Live Uncontested (9/9, Lv. 10 b=8)",
+      "level": 10,
+      "cost": 5,
+      "owned": 0,
+      "contested": 0,
+      "other_taken": 8,
+      "reachable": true,
+      "expected_refreshes": 151.35,
+      "std_refreshes": 64.65,
+      "expected_gold": 347.69,
+      "median_refreshes": 140,
+      "p80_refreshes": 197,
+      "p90_refreshes": 236
+    },
+    {
+      "name": "5-Gold Live 1-Contested (8/9, Lv. 10 b=7)",
+      "level": 10,
+      "cost": 5,
+      "owned": 0,
+      "contested": 1,
+      "other_taken": 7,
+      "reachable": false,
+      "expected_refreshes": null,
+      "std_refreshes": null,
+      "expected_gold": null,
+      "median_refreshes": null,
+      "p80_refreshes": null,
+      "p90_refreshes": null
+    }
+  ],
+  "exp3_mc_validation": [
+    {
+      "label": "Lv. 4, 1-Gold (Uncontested)",
+      "diag_mean": 34.309,
+      "mc_mean": 34.34,
+      "abs_err_mean": 0.0314,
+      "rel_err_pct": 0.091,
+      "diag_std": 11.072,
+      "mc_std": 11.044,
+      "max_cdf_diff": 0.003,
+      "cond_V": 10707063170680.6
+    },
+    {
+      "label": "Lv. 7, 3-Gold (Uncontested)",
+      "diag_mean": 67.242,
+      "mc_mean": 67.197,
+      "abs_err_mean": 0.0449,
+      "rel_err_pct": 0.067,
+      "diag_std": 22.34,
+      "mc_std": 22.315,
+      "max_cdf_diff": 0.00236,
+      "cond_V": 11806897400.961672
+    },
+    {
+      "label": "Lv. 8, 4-Gold (Uncontested)",
+      "diag_mean": 175.707,
+      "mc_mean": 175.9,
+      "abs_err_mean": 0.1937,
+      "rel_err_pct": 0.11,
+      "diag_std": 60.16,
+      "mc_std": 60.295,
+      "max_cdf_diff": 0.00277,
+      "cond_V": 105625197.24311762
+    },
+    {
+      "label": "Lv. 9, 4-Gold (Live 12/14)",
+      "diag_mean": 132.848,
+      "mc_mean": 133.344,
+      "abs_err_mean": 0.4957,
+      "rel_err_pct": 0.373,
+      "diag_std": 46.516,
+      "mc_std": 46.734,
+      "max_cdf_diff": 0.00558,
+      "cond_V": 7292716.599090271
+    },
+    {
+      "label": "Lv. 10, 4-Gold (Uncontested)",
+      "diag_mean": 90.379,
+      "mc_mean": 90.233,
+      "abs_err_mean": 0.1458,
+      "rel_err_pct": 0.161,
+      "diag_std": 30.735,
+      "mc_std": 30.614,
+      "max_cdf_diff": 0.00265,
+      "cond_V": 105996298.2639202
+    },
+    {
+      "label": "Lv. 10, 5-Gold (Live 9/9)",
+      "diag_mean": 151.346,
+      "mc_mean": 151.771,
+      "abs_err_mean": 0.4252,
+      "rel_err_pct": 0.281,
+      "diag_std": 64.65,
+      "mc_std": 64.718,
+      "max_cdf_diff": 0.00431,
+      "cond_V": 142847.30836715153
+    }
+  ],
+  "exp4_ref_matrix_lv9_4g": {
+    "eigenvalues": [
+      0.8937982279747922,
+      0.901614011260109,
+      0.9095987104671253,
+      0.9177575589837842,
+      0.9260959999739856,
+      0.9346196966709203,
+      0.9433345432675543,
+      0.9522466764442595,
+      0.9613624875766099,
+      1.0
+    ],
+    "recon_err": 6.821210263296962e-12,
+    "cond_V": 7292716.599090271,
+    "sweep_200_naive_ms": 0.4661,
+    "sweep_200_diag_ms": 0.2178,
+    "sweep_200_speedup": 2.1,
+    "single_n_bench": [
+      {
+        "n": 50,
+        "naive_ms": 0.0993,
+        "diag_ms": 0.004,
+        "speedup": 24.8
+      },
+      {
+        "n": 200,
+        "naive_ms": 0.3134,
+        "diag_ms": 0.0032,
+        "speedup": 98.3
+      },
+      {
+        "n": 500,
+        "naive_ms": 0.7095,
+        "diag_ms": 0.0038,
+        "speedup": 188.6
+      },
+      {
+        "n": 1000,
+        "naive_ms": 1.15,
+        "diag_ms": 0.005,
+        "speedup": 232.1
+      }
+    ]
+  },
+  "exp4_tier_conditioning": [
+    {
+      "cost": 1,
+      "level": 4,
+      "pool_per_hero": 25,
+      "min_eig_gap": 0.00855235251817632,
+      "cond_V": 10707063170680.6,
+      "recon_err": 2.491287887096405e-08,
+      "eigenvalues": [
+        0.7230599257646374,
+        0.7316122782828137,
+        0.7403336092427292,
+        0.7492283731259912,
+        0.7583011699005635,
+        0.7675567506675954,
+        0.7770000235617476,
+        0.7866360599179227,
+        0.7964701007180522,
+        1.0
+      ]
+    },
+    {
+      "cost": 2,
+      "level": 5,
+      "pool_per_hero": 21,
+      "min_eig_gap": 0.006107571102517251,
+      "cond_V": 243383302560.8813,
+      "recon_err": 6.461050361394882e-09,
+      "eigenvalues": [
+        0.850315539529888,
+        0.8564231106324053,
+        0.8626197833430995,
+        0.8689073647701038,
+        0.8752877085054088,
+        0.8817627160674679,
+        0.8883343383961295,
+        0.8950045774020762,
+        0.9017754875730334,
+        1.0
+      ]
+    },
+    {
+      "cost": 3,
+      "level": 7,
+      "pool_per_hero": 18,
+      "min_eig_gap": 0.007814009786188514,
+      "cond_V": 11806897400.961672,
+      "recon_err": 8.836704701309372e-10,
+      "eigenvalues": [
+        0.8362636316817426,
+        0.8440776414679311,
+        0.8520242408731797,
+        0.8601064914430837,
+        0.8683275432862833,
+        0.8766906381407659,
+        0.8851991125635654,
+        0.8938564012495118,
+        0.9026660404849767,
+        1.0
+      ]
+    },
+    {
+      "cost": 4,
+      "level": 10,
+      "pool_per_hero": 14,
+      "min_eig_gap": 0.008592209461658062,
+      "cond_V": 105996298.2639202,
+      "recon_err": 5.29942756344326e-11,
+      "eigenvalues": [
+        0.8619145504002372,
+        0.8705067598618953,
+        0.8792728117863243,
+        0.888217604262823,
+        0.8973462107278687,
+        0.9066638875526224,
+        0.9161760820149162,
+        0.9258884406780431,
+        0.935806818200128,
+        1.0
+      ]
+    },
+    {
+      "cost": 5,
+      "level": 10,
+      "pool_per_hero": 9,
+      "min_eig_gap": 0.012529140056751764,
+      "cond_V": 130876.12587517452,
+      "recon_err": 8.668621376273222e-13,
+      "eigenvalues": [
+        0.8679031972828948,
+        0.8804323373396465,
+        0.893431785387539,
+        0.9069271597334918,
+        0.9209459025987786,
+        0.9355174405434633,
+        0.9506733617178823,
+        0.9664476119955572,
+        0.9828767123287672,
+        1.0
+      ]
+    }
+  ]
+}

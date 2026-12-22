@@ -1,0 +1,29 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Word lock & temp files
+~$*
+*.tmp
+
+# Personal signature image (DO NOT push to public GitHub!)
+figures/signature_clean.png
+
+# Paper build/draft intermediate scripts & specs
+paper_spec*.json
+src/build_word_paper.ps1
+src/generate_paper_spec*.py
+src/prepare_web_figures.py
+src/render_theory_diagrams.py
+src/render_transition_code_card.py
+docs/
+
+# Old draft documents & editable docx/doc files
+*.doc
+*.docx
+Makalah_IF2123_MCGG_Markov_Diagonalization.pdf
+Makalah_IF2123_MCGG_Markov_Diagonalization_v2.pdf
+Makalah_IF2123_MCGG_Markov_Diagonalization_v3.pdf
+Makalah_IF2123_MCGG_Markov_Diagonalization_v4.pdf
+Makalah_IF2123_MCGG_Markov_Diagonalization_v5.pdf
+Makalah_IF2123_MCGG_Markov_Diagonalization_v6.pdf
